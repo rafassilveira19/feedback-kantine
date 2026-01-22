@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback | Kantine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #faf5f0;
+      --card: #ffffff;
+      --primary: #1e3264; /* azul principal */
+      --secondary: #fad7cd; /* rosé */
+      --text: #1e3264;
+      --muted: #6b7280;
+      --border: #e8ded8;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #faf5f0, #ffffff);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .header h1 {
+      font-weight: 600;
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    form {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    }
+
+    .question {
+      margin-bottom: 28px;
+    }
+
+    .question label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option:hover {
+      border-color: var(--primary);
+      background: rgba(250, 215, 205, 0.35);
+    }
+
+    .option input {
+      accent-color: var(--primary);
+    }
+
+    textarea {
+      width: 100%;
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      resize: none;
+      min-height: 90px;
+      font-size: 14px;
+      display: none;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .submit {
+      margin-top: 32px;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1e3264, #14224a);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    @media (max-width: 480px) {
+      form {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Feedback Kantine</h1>
+      <p>Leva menos de 1 minuto. Sua opinião faz a diferença ☕</p>
+    </div>
+
+    <form id="feedbackForm">
+      <div class="question">
+        <label>Como você avalia o atendimento da nossa equipe?</label>
+        <div class="options">
+          <label class="option"><input type="radio" required name="atendimento"> Excelente, me senti muito bem atendido(a)</label>
+          <label class="option"><input type="radio" required name="atendimento" data-text> Bom, mas pode melhorar em alguns pontos</label>
+          <label class="option"><input type="radio" required name="atendimento"> Regular</label>
+          <label class="option"><input type="radio" required name="atendimento"> Não tive contato suficiente para avaliar</label>
+        </div>
+        <textarea data-key="comentario_atendimento" placeholder="O que pode melhorar?"></textarea>
+      </div>
+
+      <div class="question">
+        <label>Sobre o cardápio salgado, você sente falta de mais opções?</label>
+        <div class="options">
+          <label class="option"><input type="radio" required name="salgado" data-text> Sim, sinto falta de mais variedade</label>
+          <label class="option"><input type="radio" required name="salgado"> Não, acho que está suficiente</label>
+          <label class="option"><input type="radio" required name="salgado" data-text> O cardápio é bom, mas poderia ter mais opções</label>
+        </div>
+        <textarea data-key="comentario_salgado" placeholder="O que você gostaria que melhorasse?"></textarea>
+      </div>
+
+      <div class="question">
+        <label>E sobre os doces e sobremesas, o que você acha?</label>
+        <div class="options">
+          <label class="option"><input type="radio" required name="doces"> Estão incríveis, sempre quero provar mais</label>
+          <label class="option"><input type="radio" required name="doces" data-text> São muito bons, mas poderiam ter mais novidades</label>
+          <label class="option"><input type="radio" required name="doces"> Gosto, mas não são meu foco principal</label>
+        </div>
+        <textarea data-key="comentario_doces" placeholder="O que pode melhorar?"></textarea>
+      </div>
+
+      <div class="question">
+        <label>A qualidade dos produtos atende suas expectativas?</label>
+        <div class="options">
+          <label class="option"><input type="radio" required name="qualidade"> Sim, superou minhas expectativas</label>
+          <label class="option"><input type="radio" required name="qualidade"> Sim, atende bem</label>
+          <label class="option"><input type="radio" required name="qualidade" data-text> Poderia melhorar em alguns detalhes</label>
+        </div>
+        <textarea data-key="comentario_qualidade" placeholder="Quais detalhes podem melhorar?"></textarea>
+      </div>
+
+      <div class="question">
+        <label>Como você avalia o ambiente da cafeteria?</label>
+        <div class="options">
+          <label class="option"><input type="radio" required name="ambiente"> Muito aconchegante, gosto de ficar no local</label>
+          <label class="option"><input type="radio" required name="ambiente" data-text> Agradável, mas poderia ser mais confortável</label>
+          <label class="option"><input type="radio" required name="ambiente"> Bonito, mas venho mais pela comida</label>
+        </div>
+        <textarea data-key="comentario_ambiente" placeholder="O que poderia melhorar no ambiente?"></textarea>
+      </div>
+
+      <div class="question">
+        <label>O tempo de espera pelo pedido foi adequado?</label>
+        <div class="options">
+          <label class="option"><input type="radio" required name="tempo"> Sim, foi rápido</label>
+          <label class="option"><input type="radio" required name="tempo"> Dentro do esperado</label>
+          <label class="option"><input type="radio" required name="tempo"> Um pouco acima do esperado</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label>O que você acha das músicas que tocam na cafeteria?</label>
+        <div class="options">
+          <label class="option"><input type="radio" required name="musica"> Gosto muito, combina com o ambiente</label>
+          <label class="option"><input type="radio" required name="musica"> São agradáveis, mas não presto tanta atenção</label>
+          <label class="option"><input type="radio" required name="musica" data-text> São boas, mas poderiam variar mais</label>
+          <label class="option"><input type="radio" required name="musica" data-text> Não combinam muito com o ambiente</label>
+        </div>
+        <textarea data-key="comentario_musica" placeholder="O que você gostaria que mudasse na música?"></textarea>
+      </div>
+
+      <div class="question">
+        <label>Você voltaria à nossa cafeteria?</label>
+        <div class="options">
+          <label class="option"><input type="radio" required name="voltar"> Com certeza</label>
+          <label class="option"><input type="radio" required name="voltar" data-text> Sim, provavelmente</label>
+          <label class="option"><input type="radio" required name="voltar" data-text> Talvez</label>
+          <label class="option"><input type="radio" required name="voltar" data-text> Não</label>
+        </div>
+        <textarea data-key="comentario_voltar" placeholder="O que pode melhorar para você voltar?"></textarea>
+      </div>
+
+      <div class="question">
+        <label>Com que frequência você costuma nos visitar?</label>
+        <div class="options">
+          <label class="option"><input type="radio" required name="frequencia"> Primeira vez</label>
+          <label class="option"><input type="radio" required name="frequencia"> Raramente</label>
+          <label class="option"><input type="radio" required name="frequencia"> Pelo menos 1 vez por mês</label>
+          <label class="option"><input type="radio" required name="frequencia"> Toda semana ou mais</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label>Você tem alguma sugestão para melhorar nossa cafeteria?</label>
+        <textarea style="display:block" data-key="comentario_geral" placeholder="Sugestão rápida (opcional)"></textarea>
+      </div>
+
+      <div class="submit">
+        <button type="submit">Enviar feedback</button>
+      </div>
+
+      <div class="footer-note">Obrigado por ajudar a Kantine a melhorar 💛</div>
+    </form>
+  </div>
+
+  <script>
+  // Mostrar textarea quando a opção tiver data-text
+  document.querySelectorAll('.question').forEach(question => {
+    const radios = question.querySelectorAll('input[type="radio"]');
+    const textarea = question.querySelector('textarea');
+
+    if (!textarea || radios.length === 0) return;
+
+    radios.forEach(radio => {
+      radio.addEventListener('change', () => {
+        if (radio.hasAttribute('data-text')) {
+          textarea.style.display = 'block';
+          textarea.required = true;
+        } else {
+          textarea.style.display = 'none';
+          textarea.required = false;
+          textarea.value = '';
+        }
+      });
+    });
+  });
+
+  const form = document.getElementById('feedbackForm');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const radiosRequired = [...new Set(
+      Array.from(form.querySelectorAll('input[type="radio"][required]')).map(r => r.name)
+    )];
+
+    for (const name of radiosRequired) {
+      if (!form.querySelector(`input[name="${name}"]:checked`)) {
+        alert('Por favor, responda todas as perguntas 💛');
+        return;
+      }
+    }
+
+    const requiredTextareas = form.querySelectorAll('textarea[required]');
+    for (const t of requiredTextareas) {
+      if (t.style.display !== 'none' && t.value.trim() === '') {
+        alert('Por favor, preencha os campos de sugestão 💛');
+        return;
+      }
+    }
+
+    const data = {
+      atendimento: '',
+      comentario_atendimento: '',
+      salgado: '',
+      comentario_salgado: '',
+      doces: '',
+      comentario_doces: '',
+      qualidade: '',
+      comentario_qualidade: '',
+      ambiente: '',
+      comentario_ambiente: '',
+      tempo: '',
+      musica: '',
+      comentario_musica: '',
+      voltar: '',
+      comentario_voltar: '',
+      frequencia: '',
+      comentario_geral: ''
+    };
+
+    form.querySelectorAll('input[type="radio"]:checked').forEach(input => {
+      data[input.name] = input.parentElement.textContent.trim();
+    });
+
+    form.querySelectorAll('textarea').forEach(t => {
+      const key = t.dataset.key;
+      if (key) {
+        const value = t.value.trim();
+        data[key] = value === '' ? 'n/a' : value;
+      }
+    });
+
+    data.data_envio = new Date().toISOString();
+
+    fetch('https://script.google.com/macros/s/AKfycbxS-Oe9dzCCCQlgXFqEzpDTjs5POABj9VZWGhNMjukbB59LN9FnkiG9hP3ovEAIevNW/exec', {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    })
+    .then(() => {
+      alert('Feedback enviado com sucesso 💛');
+      form.reset();
+      document.querySelectorAll('textarea').forEach(t => {
+        if (!t.closest('.question')?.querySelector('[data-text]')) {
+          t.style.display = 'block';
+        } else {
+          t.style.display = 'none';
+        }
+      });
+    })
+    .catch(() => alert('Erro ao enviar. Tente novamente.'));
+  });
+</script>
+</body>
+</html>
